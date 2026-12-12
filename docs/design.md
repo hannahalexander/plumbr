@@ -4,18 +4,19 @@
 
 ## 1. The demo moment
 
-- **The call:** Messy list 05, spoken as a phone call.
-- **What's really going on:** The contractor is running PVC drain but asks for "glue for abs" out of habit. A plain matcher would happily match the all-purpose ABS/PVC/CPVC cement (`OAT-30246`) and call the order done.
-- **The catch:** Plumbr notices the cement doesn't match the 2" PVC drain parts and shows an ask-now card: *Said "glue for abs," but the drain parts are PVC. Ask: white pipe or black?*
-- **The line:** "That drain white or black?" "White." "Then let's get you PVC cement and primer instead of the ABS glue." (`OAT-30882`, `OAT-30755`)
-- **Why this moment:** Catching the mistake builds trust and rapport, which leads to deeper troubleshooting calls later. The goal is the right materials for the job, not speed or cost savings.
+- **The call:** Messy list 05, spoken as a phone call. It has two real catches, both grounded in `products.csv`, shown material first.
+- **Catch 1, the material:** He asks for "2-inch drain stuff" and "glue for abs." The catalog's only 2" drain fittings are PVC (`PVC-ST-200`, `PVC-QB-200`), and it carries no ABS pipe or fittings. A plain matcher would match the PVC fittings plus the all-purpose ABS/PVC/CPVC cement (`OAT-30246`) and call the order done. The glue would bond either way, so the glue isn't the risk. The risk is that if his drain really is ABS, he leaves with fittings in the wrong material for his job, and ABS and PVC can't be joined with regular cement.
+- **The line:** "That drain white or black?" "White." "Then the PVC fittings are right. Let's get you PVC cement and purple primer." (`OAT-30882`, `OAT-30755`) If he says black: "We don't carry ABS fittings, so let's not send you home with PVC ones."
+- **Catch 2, the PEX:** "3/4 pex 50 ft" only comes as a 100 ft coil (`PEXA-075-W100`), and the only expansion rings are 1/2" (`PEXA-RING-050`). He'd leave with 3/4" PEX-A and nothing to connect it with.
+- **The line:** "That PEX only comes in a 100-foot coil, and our rings are half-inch only. How are you connecting the 3/4?"
+- **Why this moment:** Both catches save him a second trip. Catching mistakes builds trust and rapport, which leads to deeper troubleshooting calls later. The goal is the right materials for the job, not speed or cost savings.
 
 ## 2. Data flow
 
 1. **Transcript turn.** In the demo, a scripted mock transcript replays as if it were a live call: each turn streams in word by word like live captions, with natural pauses between speakers.
 2. **Extraction (LLM, Gemini Flash).** At the end of each contractor turn, the LLM turns the words into a structured item list: item, size, material, and quantity (or "unclear"). It also sees the current list, so corrections like "actually make it four" update an item instead of adding a new one. The LLM never picks products or prices and never decides what's wrong. Each turn's output is saved as a fixture (see Stack), and in replay the fixture lands after a short, realistic delay so flags appear mid-call just as they would live.
 3. **Catalog match (plain code).** Each item is looked up in `products.csv` by category, size, and material. Every match carries a plain-language reason. No match means a flag, never a guess.
-4. **Compatibility rules (plain code).** After each turn, the whole quote is re-checked against rules I write. The demo ships with one rule: if the cement and the pipe or fittings are different materials, flag it.
+4. **Compatibility rules (plain code).** After each turn, the whole quote is re-checked against rules I write. The demo ships with two rules: (1) the customer named a material that none of the matched parts are made of, and (2) the order has PEX tubing with no rings or push fittings in the same size.
 5. **Quote line.** Each line shows the customer's words, the matched product, and a reason or a flag.
 
 **Principle:** Use an LLM only where it's necessary and a big value add. Here that's turning open-ended speech into a list. Everything else is deterministic and explainable.
@@ -46,8 +47,9 @@ I chose option B from three low-fi mock-ups (AI sketched the options; I made the
 
 Replay call 05 in the browser from its fixtures and check that:
 
-- the cement flag appears with the customer's words and a reason,
-- tapping "white" swaps in PVC cement and primer,
+- the material flag appears with the customer's words and a reason,
+- tapping "white" keeps the PVC fittings and swaps the all-purpose cement for PVC cement and primer,
+- the PEX flag appears for 3/4" PEX with no 3/4" rings or push fittings,
 - the Henderson line shows in the quote area, and
 - the total excludes open items.
 
@@ -55,7 +57,7 @@ Replay call 05 in the browser from its fixtures and check that:
 
 1. Live-feeling transcript replay and LLM extraction: Gemini key, dev-server proxy, and recorded fixtures for call 05.
 2. Catalog matching with reasons.
-3. The one compatibility rule and the ask-now card.
+3. The two compatibility rules and the ask-now cards.
 4. Quote, approve, and the confirmation text preview.
 5. UI polish, only if time is left.
 
@@ -69,7 +71,7 @@ Each step ends with a working demo.
 - Actually sending SMS (the app shows a preview of the confirmation text).
 - Persistence and accounts.
 - Order history lookup (for example, "same as last time").
-- More than one compatibility rule.
+- More than two compatibility rules.
 
 ## 9. Assumptions (and what changes if they're wrong)
 
