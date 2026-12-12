@@ -6,7 +6,7 @@ Agent rules for this repo. These project rules sit alongside Hannah's global rul
 - What it is: Plumbr is Hannah's Onsemble senior SWE take-home. It turns a contractor's phone call into a draft quote: the call is transcribed and matched against products.csv, and the supply-house counter person fixes the quote and approves it in one click. Uncertain items become conversational Ask-now prompts resolved live on the call, and a confirmation text goes to the contractor. The UX concept is called "Call to Cart".
 - Pitch: like other live-voice order tools, it turns a phone call into structured line items in real time. The difference is what that frees up. Instead of typing and checking inventory, the counter person can troubleshoot the problem with the contractor and become more of a collaborator and less of a salesperson.
 - Owner: Hannah Alexander, personal project (GitHub hannahalexander/plumbr). Tangmo is the bot that helps with it.
-- Status: main has only the initial commit (README.md and .gitignore). The design doc selects Vite, React, and TypeScript. Current focus: the timed 2-hour MVP build.
+- Status: a bare Vite, React, and TypeScript scaffold with one Playwright smoke test; no features yet. Current focus: the timed 2-hour MVP build.
 - Hannah drafts the design doc by hand first. Agents may critique the plan and design doc but must not write or rewrite them.
 
 ### Take-home rules
@@ -37,11 +37,12 @@ Agent rules for this repo. These project rules sit alongside Hannah's global rul
 - Conventional Commits for every message.
 - No new dependency without a one-line justification in the PR description.
 - Fail loud. No swallowed exceptions.
-- New code: strict typing for the language in use (TypeScript strict, no any; Python type hints on public APIs). No typechecker is configured yet.
+- New code: strict typing for the language in use (TypeScript strict, no any; Python type hints on public APIs). `npm run build` type-checks with tsc.
 
 ## 2. How the repo is laid out
-- README.md and .gitignore at the repository root. No application directories yet.
-- TODO: update this section in the same PR that adds the app boilerplate.
+- The app is at the repository root: index.html, src/ (React and TypeScript), vite.config.ts, and the tsconfig files.
+- e2e/: Playwright tests, configured by playwright.config.ts.
+- docs/: the design doc and mock-up. data/: source data.
 
 ## 3. Terminology
 | Term | Meaning |
@@ -71,9 +72,11 @@ Agent rules for this repo. These project rules sit alongside Hannah's global rul
 
 ## 5. How to do end-to-end testing
 - E2E tests come first; unit tests only where e2e cannot reach.
-- No install, dev, build, test, lint, or typecheck command exists yet. Update this section in the same PR that adds the app boilerplate.
-- TODO: the command to run Plumbr like a user, and the e2e test command, once the app exists.
-- Until then, the end-to-end check for the MVP is the demo flow: replay a transcript and watch it build the quote, resolve one or two Ask-now prompts, approve in one click, and see the confirmation text.
+- Install: `npm install`, then `npx playwright install chromium` once.
+- Run like a user: `npm run dev`.
+- E2E tests: `npm run test:e2e` (starts its own dev server on port 5180).
+- Type-check and build: `npm run build`. No lint command is configured.
+- Until the MVP's e2e tests cover it, the end-to-end check for the MVP is the demo flow: replay a transcript and watch it build the quote, resolve one or two Ask-now prompts, approve in one click, and see the confirmation text.
 - To reproduce a bug, reproduce it end to end, the way a user would hit it. Hannah's local e2e-bug-repro skill describes her workflow for this.
 
 ## PRs and pushing

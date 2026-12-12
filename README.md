@@ -16,7 +16,27 @@ Designing against prompt fatigue: live-call assist tools get tuned out when they
 
 ## How to run it
 
-_TODO: add setup and run commands when the app is implemented_
+You need Node.js 20.19 or later (or 22.12 or later) and npm.
+
+```sh
+npm install
+npm run dev
+```
+
+Then open the URL that Vite prints (by default http://localhost:5173). For now the app is a bare scaffold that shows the Plumbr heading.
+
+To type-check and build:
+
+```sh
+npm run build
+```
+
+To run the end-to-end test, install the Playwright browser once, then run the tests. They start their own dev server on port 5180.
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
 
 ## Assumptions
 
