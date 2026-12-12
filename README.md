@@ -16,7 +16,7 @@ Designing against prompt fatigue: live-call assist tools get tuned out when they
 
 ## How to run it
 
-_TODO: add setup and run commands once the stack is chosen_
+_TODO: add setup and run commands when the app is implemented_
 
 ## Assumptions
 

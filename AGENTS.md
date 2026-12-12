@@ -6,7 +6,7 @@ Agent rules for this repo. These project rules sit alongside Hannah's global rul
 - What it is: Plumbr is Hannah's Onsemble senior SWE take-home. It turns a contractor's phone call into a draft quote: the call is transcribed and matched against products.csv, and the supply-house counter person fixes the quote and approves it in one click. Uncertain items become conversational Ask-now prompts resolved live on the call, and a confirmation text goes to the contractor. The UX concept is called "Call to Cart".
 - Pitch: like other live-voice order tools, it turns a phone call into structured line items in real time. The difference is what that frees up. Instead of typing and checking inventory, the counter person can troubleshoot the problem with the contractor and become more of a collaborator and less of a salesperson.
 - Owner: Hannah Alexander, personal project (GitHub hannahalexander/plumbr). Tangmo is the bot that helps with it.
-- Status: main has only the initial commit (README.md and .gitignore). The stack is not chosen yet. Current focus: the timed 2-hour MVP build.
+- Status: main has only the initial commit (README.md and .gitignore). The design doc selects Vite, React, and TypeScript. Current focus: the timed 2-hour MVP build.
 - Hannah drafts the design doc by hand first. Agents may critique the plan and design doc but must not write or rewrite them.
 
 ### Take-home rules
@@ -41,7 +41,7 @@ Agent rules for this repo. These project rules sit alongside Hannah's global rul
 
 ## 2. How the repo is laid out
 - README.md and .gitignore at the repository root. No application directories yet.
-- TODO: update this section in the same PR that adds the app boilerplate, once the stack is chosen.
+- TODO: update this section in the same PR that adds the app boilerplate.
 
 ## 3. Terminology
 | Term | Meaning |
@@ -63,7 +63,7 @@ Agent rules for this repo. These project rules sit alongside Hannah's global rul
 | Canals | A comparable live-voice order tool, referenced in the pitch as leading with time saved. |
 
 ## 4. How important components work
-- TODO: describe the 3 to 5 components an agent most often touches, how data flows between them, and any invariants that must not break, once the stack and app exist.
+- TODO: describe the 3 to 5 components an agent most often touches, how data flows between them, and any invariants that must not break, once the app exists.
 - Invariants from the design principles that any implementation must keep:
   - Never guess an uncertain match, quantity, or size. Flag it for the counter person.
   - An item left open at hang-up is excluded from the total and becomes a follow-up question in the confirmation text.
@@ -72,7 +72,7 @@ Agent rules for this repo. These project rules sit alongside Hannah's global rul
 ## 5. How to do end-to-end testing
 - E2E tests come first; unit tests only where e2e cannot reach.
 - No install, dev, build, test, lint, or typecheck command exists yet. Update this section in the same PR that adds the app boilerplate.
-- TODO: the command to run Plumbr like a user, and the e2e test command, once they exist.
+- TODO: the command to run Plumbr like a user, and the e2e test command, once the app exists.
 - Until then, the end-to-end check for the MVP is the demo flow: replay a transcript and watch it build the quote, resolve one or two Ask-now prompts, approve in one click, and see the confirmation text.
 - To reproduce a bug, reproduce it end to end, the way a user would hit it. Hannah's local e2e-bug-repro skill describes her workflow for this.
 
