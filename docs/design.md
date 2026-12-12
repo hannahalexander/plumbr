@@ -9,6 +9,7 @@
 - **The line:** "That drain white or black?" "White." "Then the PVC fittings are right. Let's get you PVC cement and purple primer." (`OAT-30882`, `OAT-30755`) If he says black: "We don't carry ABS fittings, so let's not send you home with PVC ones."
 - **Catch 2, the PEX:** "3/4 pex 50 ft" only comes as a 100 ft coil (`PEXA-075-W100`), and the only expansion rings are 1/2" (`PEXA-RING-050`). He'd leave with 3/4" PEX-A and nothing to connect it with.
 - **The line:** "That PEX only comes in a 100-foot coil, and our rings are half-inch only. How are you connecting the 3/4?"
+- **Also on screen:** a third card asks about the "half dozen 1/2 90s," which match both copper (`CU-90-050`) and SharkBite (`SB-U248LF`): "Those half-inch 90s, copper sweat or SharkBite?"
 - **Why this moment:** Both catches save him a second trip. Catching mistakes builds trust and rapport, which leads to deeper troubleshooting calls later. The goal is the right materials for the job, not speed or cost savings.
 
 ## 2. Data flow
@@ -26,7 +27,9 @@
 - An ask-now card appears when a rule fires or an item can't be matched with confidence.
 - The card shows the customer's words, a one-line reason, and the question to ask. The counter person resolves it with one tap.
 - Flags still open at hang-up go into the confirmation text as follow-up questions and stay out of the total.
-- One approve button sends the quote.
+- Unclear quantities ("a couple tees," "some 90s") get their own `qty?` tag, separate from any card the line waits on, and go into the confirmation text if still open.
+- All ask-now cards have equal visual weight. None is ranked above another.
+- One approve button sends the quote. While questions are open it looks soft-disabled and shows the count, for example "Approve + send (3 open)."
 - Unresolvable references such as "same as last time for the Henderson job" get a quiet line in the quote area: *Henderson's last order: needs order history (not in this demo).*
 
 ## 4. Counter screen layout (option B)
@@ -50,6 +53,7 @@ Replay call 05 in the browser from its fixtures and check that:
 - the material flag appears with the customer's words and a reason,
 - tapping "white" keeps the PVC fittings and swaps the all-purpose cement for PVC cement and primer,
 - the PEX flag appears for 3/4" PEX with no 3/4" rings or push fittings,
+- the elbows card offers copper (`CU-90-050`) and SharkBite (`SB-U248LF`),
 - the Henderson line shows in the quote area, and
 - the total excludes open items.
 
