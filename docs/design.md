@@ -29,7 +29,7 @@
 - Flags still open at hang-up go into the confirmation text as follow-up questions and stay out of the total.
 - Unclear quantities ("a couple tees," "some 90s") get their own `qty?` tag, separate from any card the line waits on, and go into the confirmation text if still open.
 - All ask-now cards have equal visual weight. None is ranked above another.
-- One approve button sends the quote. While questions are open it looks soft-disabled and shows the count, for example "Approve + send (3 open)."
+- One approve button sends the quote. While anything is unresolved it looks soft-disabled and shows the count of every unresolved item (ask-now cards, unclear quantities, and items not stocked), for example "Approve + send (6 open)."
 - Unresolvable references such as "same as last time for the Henderson job" get a quiet line in the quote area: *Henderson's last order: needs order history (not in this demo).*
 
 ## 4. Counter screen layout (option B)
