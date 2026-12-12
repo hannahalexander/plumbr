@@ -6,7 +6,7 @@ Agent rules for this repo. These project rules sit alongside Hannah's global rul
 - What it is: Plumbr is Hannah's Onsemble senior SWE take-home. It turns a contractor's phone call into a draft quote: the call is transcribed and matched against products.csv, and the supply-house counter person fixes the quote and approves it in one click. Uncertain items become conversational Ask-now prompts resolved live on the call, and a confirmation text goes to the contractor. The UX concept is called "Call to Cart".
 - Pitch: like other live-voice order tools, it turns a phone call into structured line items in real time. The difference is what that frees up. Instead of typing and checking inventory, the counter person can troubleshoot the problem with the contractor and become more of a collaborator and less of a salesperson.
 - Owner: Hannah Alexander, personal project (GitHub hannahalexander/plumbr). Tangmo is the bot that helps with it.
-- Status: main has only the initial commit (README.md and .gitignore). The stack is not chosen yet. Current focus: the timed 2-hour MVP build.
+- Status: main has only the initial commit (README.md and .gitignore). The design doc selects Vite, React, and TypeScript. Current focus: the timed 2-hour MVP build.
 - Hannah drafts the design doc by hand first. Agents may critique the plan and design doc but must not write or rewrite them.
 
 ### Take-home rules
