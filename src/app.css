@@ -1,4 +1,18 @@
+/* One screen: the page never scrolls. A column scrolls only if a smaller window cannot hold it. */
+body { margin: 0; font-size: 14px; }
+main { box-sizing: border-box; height: 100vh; display: flex; flex-direction: column; padding: 8px 16px; }
+header { display: flex; align-items: center; gap: 1em; }
+header h1 { margin: 0; font-size: 1.5em; }
+header p { margin: 0; }
+.columns { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; margin-top: 8px; }
+.column { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+.column > * { flex-shrink: 0; }
+
+.column > .transcript { flex: 1 1 0; min-height: 8em; overflow-y: auto; display: flex; flex-direction: column-reverse; border: 1px solid #ddd; }
+.transcript ol { margin: 0 0 auto; padding: 6px 8px 6px 32px; flex-shrink: 0; }
+
 .heard { font-size: 0.85em; }
+.heard h2 { margin: 8px 0 4px; }
 .heard table { border-collapse: collapse; }
 .heard th, .heard td { text-align: left; vertical-align: top; padding: 0.25em 0.75em; }
 .heard tr { border-bottom: 1px solid #ddd; }

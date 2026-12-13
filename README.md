@@ -2,12 +2,6 @@
 
 Plumbr turns a contractor's phone call into a draft quote that the supply-house counter person fixes and approves in one click. That frees them to troubleshoot the job with the contractor instead of typing the order.
 
-## Demo
-
-<!-- Screen recording, up to 3 minutes -->
-
-_TODO: link to a screen recording (3 min max)_
-
 ## What I built and why I picked it
 
 My own take combining two of the suggested ideas, *Messy list to cart* (messy input becomes matched products the counter person can confirm and fix) and *Text to quote* (a draft quote approved in one click, with uncertain items flagged and a reply drafted back), using a phone call as the input, since that's how contractors already order. The pitch: instead of typing and checking inventory, the counter person can really troubleshoot the problem with the contractor and get the job done quickly and efficiently. They become more of a collaborator and less of a salesperson. That makes attention the main design goal: tools like Canals lead with time saved, while I judge every screen by how little of the counter person's attention it takes, asking of each decision, does this free up their attention or take it?
@@ -59,49 +53,48 @@ npm run test:e2e
 
 ## Assumptions
 
-<!-- What I assumed about the user, the data, and what 'done' means, and every call I made where the brief was silent. For each one, say what would change if I turned out to be wrong. -->
-
 | Assumption | Why | What changes if I'm wrong |
 | --- | --- | --- |
-| _TODO_ | _TODO_ | _TODO_ |
+Contractors order by calling the counter and want to troubleshoot the job with the counter person on the call |	It's how contractors already order, so Plumbr fits the habit instead of asking them to change it | If most orders come by text or email, the input becomes a message instead of a call. Extraction and matching stay the same, but the live Ask-now cards matter less and the confirmation text matters more.
 
 ## Questions I would have asked
 
-<!-- Questions I would have asked, if I'd had the chance. -->
-
-_TODO_
+- How does the counter person hear the call today: handset, headset, or speaker? That decides how Plumbr gets the audio.
+- Is there an order history per contractor? It would turn "same as last time" from a check-by-hand card into a real lookup.
+- Should the confirmation text go to the contractor automatically after approval, or does the counter person send it?
 
 ## What's rough or unfinished
 
-<!-- What's rough or unfinished. -->
-
-_TODO_
+- The UI is deliberately minimal, with layout only. I spent the time on extraction and matching being right, and the design mock-up is the target.
+- A full live replay against Gemini hasn't run yet because the free-tier daily quota ran out. The demo replays recorded, hand-checked turns.
 
 ## What I'd do next
 
-<!-- What I'd do next. -->
-
-_TODO_
+- Add order history so "same as last time" can resolve to a real past order, and flag compatibility problems like ABS cement on a PVC job.
+- Move live calls to a faster model or a paid key, with a guard stronger than the per-turn quote check.
 
 ## How I built this
 
 - I drafted the design and the design principles myself, and used AI as a coach and a builder rather than letting it set the direction. The repo-level rules my agents follow are in [AGENTS.md](AGENTS.md).
 - Claude Code writes most of the code.
 - Codex reviews that code locally before every push, through my local pre-push review gate, which also runs the tests and lint. That way the model that wrote the code never reviews it.
-- UI changes get a separate review by a different model.
 - End-to-end tests come first, and I add unit tests only where end-to-end tests can't reach. I reproduce bugs end to end, the way a user would hit them.
 - Every PR opens with a risk score from 1 to 5 and the reasons behind it.
+- Two agents built extraction and matching in parallel, each in its own git worktree, working to the item contract (see Decisions that needed a human).
+- Every push goes through no-mistakes, a local gate where Codex reviews the code, runs the tests and lint, and opens the PR.
+- A review table sets each recorded extraction value next to the customer's exact words, so the recordings can be checked before they're committed.
+- I spent about 4 hours, more than the suggested two, mostly on the item contract and checking that extraction never guesses. I chose correctness over finishing inside the time box.
 
 ## Where AI helped, and where I didn't trust it
 
-<!-- Where AI helped, and where I didn't trust it. -->
-
 ### Where AI helped
 
-_TODO_
+- Building extraction and matching in parallel, which saved time on the build.
+- Measuring models side by side, which is how I caught Flash-Lite guessing a quantity.
+- Coaching me through the item contract, where I made the final calls.
 
 ### Where I didn't trust it
 
-- _TODO: **Mock call transcripts.** Plan: use AI to turn the sample messy lists into mock phone-call transcripts, then check each one against its source file so every item and ambiguity survives and it stays messy. Keep the originals next to the transcripts for comparison._
-
-_TODO_
+- **Extracted values.** Every value must appear in the customer's own words for the turn it came from, or code rejects it. A review table sets each recorded value next to those words so it can be checked by hand.
+- **Guessing.** When the customer was vague ("couple", "some"), the value stays empty and becomes a question for the counter person, never a model guess.
+- **Self-review.** The model that wrote the code never reviews it.

@@ -309,3 +309,39 @@ test('an unrecognized part gets its own card and never a product', async ({ page
   await expect(unknown.getByRole('button')).toHaveText(['Checked by hand', 'Move to text'])
   await expect(line(page, 'flapper').getByLabel('Flagged')).toBeVisible()
 })
+
+test('the whole call fits a 1440x900 screen without page scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.clock.install({ time: 0 })
+  await page.goto('/')
+  await page.clock.pauseAt(1000)
+  await page.getByRole('button', { name: 'Replay call' }).click()
+
+  // Nothing may overflow: not the page, and not either column. Only the transcript box scrolls.
+  const overflow = () =>
+    page.evaluate(() =>
+      [document.documentElement, ...document.querySelectorAll('.column')].map((el) => Math.max(0, el.scrollHeight - el.clientHeight)),
+    )
+  const done = page.getByText('Call ended')
+  for (let i = 0; i < 200 && !(await done.isVisible()); i++) {
+    await page.clock.runFor(500)
+    expect(await overflow()).toEqual([0, 0, 0])
+  }
+  await expect(done).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Approve \+ send/ })).toBeInViewport({ ratio: 1 })
+  // The newest line stays in view inside the transcript box.
+  await expect(page.getByTestId('transcript').getByRole('listitem').last()).toBeInViewport({ ratio: 1 })
+
+  // In a shorter window the transcript box has to scroll, and it stays on the newest line.
+  await page.setViewportSize({ width: 1440, height: 450 })
+  await expect(page.getByTestId('transcript').getByRole('listitem').last()).toBeInViewport({ ratio: 1 })
+  await expect(page.getByTestId('transcript').getByRole('listitem').first()).not.toBeInViewport()
+  await page.setViewportSize({ width: 1440, height: 900 })
+
+  // The cards sit two abreast, left of the transcript.
+  const [first, second] = await Promise.all([0, 1].map((i) => page.getByRole('article').nth(i).boundingBox()))
+  const transcript = await page.getByTestId('transcript').boundingBox()
+  expect(second?.y).toBe(first?.y)
+  expect(second?.x).toBeGreaterThan(first?.x ?? 0)
+  expect(transcript?.x).toBeGreaterThan(second?.x ?? 0)
+})
