@@ -40,7 +40,9 @@ export function reason(item: Item, match: Product): string {
   const said = [item.size.raw, item.material.raw, item.part.raw].filter((raw) => raw !== null)
   const quoted = [...new Set(said)].map((raw) => `"${raw}"`).join(', ')
   const tapped = item.material.status === 'confirmed' ? ` Confirmed ${item.material.value} on the call.` : ''
-  const made = match.materials.length === 1 ? `${match.materials[0]} ` : ''
+  // "PEX tubing" already names its material, so it is not said twice.
+  const material = match.materials.length === 1 ? match.materials[0] : null
+  const made = material !== null && !item.part.value?.startsWith(`${material} `) ? `${material} ` : ''
   const size = partRule(item.part.value)?.sized ? `${match.size}" ` : ''
   const coil =
     item.quantityUnit === 'ft' && match.feet !== null

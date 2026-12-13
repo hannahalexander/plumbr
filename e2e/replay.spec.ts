@@ -185,6 +185,9 @@ test('matches and reasons appear, and nothing uncertain is guessed', async ({ pa
   await tap(page, 'connecting the 3/4', 'They have connectors')
   await expect(pex).toContainText('1 x')
   await expect(pex).toContainText('You asked for "50 feet"; it comes in 100 ft lengths.')
+  // The material is not repeated when the part name already says it.
+  await expect(pex).toContainText('3/4" PEX tubing from our catalog.')
+  await expect(pex).not.toContainText('PEX PEX')
 
   await tap(page, 'white or black', /^White/)
   await expect(line(page, 'PVC CEMENT MED BODY CLEAR 8OZ')).toContainText('qty?')

@@ -87,4 +87,4 @@ Each step ends with a working demo.
 ## 10. Deliverables
 
 - README
-- A screen recording of 3 minutes or less.
+- A screen recording of 3 minutes or less (optional bonus).
