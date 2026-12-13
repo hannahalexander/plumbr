@@ -2,10 +2,6 @@
 
 Plumbr turns a contractor's phone call into a draft quote that the supply-house counter person fixes and approves in one click. That frees them to troubleshoot the job with the contractor instead of typing the order.
 
-## Demo
-
-_TODO: link to a screen recording (3 min max)_
-
 ## What I built and why I picked it
 
 My own take combining two of the suggested ideas, *Messy list to cart* (messy input becomes matched products the counter person can confirm and fix) and *Text to quote* (a draft quote approved in one click, with uncertain items flagged and a reply drafted back), using a phone call as the input, since that's how contractors already order. The pitch: instead of typing and checking inventory, the counter person can really troubleshoot the problem with the contractor and get the job done quickly and efficiently. They become more of a collaborator and less of a salesperson. That makes attention the main design goal: tools like Canals lead with time saved, while I judge every screen by how little of the counter person's attention it takes, asking of each decision, does this free up their attention or take it?
