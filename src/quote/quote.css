@@ -1,0 +1,5 @@
+.quote article { border: 1px solid; padding: 0 1em 1em; margin-bottom: 1em; }
+.quote article q { display: block; margin-top: 1em; }
+.quote button { margin-right: 0.5em; }
+.quote li { margin-bottom: 0.5em; }
+.quote pre { white-space: pre-wrap; }
