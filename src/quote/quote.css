@@ -1,5 +1,11 @@
-.quote article { border: 1px solid; padding: 0 1em 1em; margin-bottom: 1em; }
-.quote article q { display: block; margin-top: 1em; }
-.quote button { margin-right: 0.5em; }
-.quote li { margin-bottom: 0.5em; }
-.quote pre { white-space: pre-wrap; }
+.quote section[aria-label='Ask now'] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.quote article { border: 1px solid; padding: 6px 8px; line-height: 1.25; }
+.quote article q { margin-right: 0.5em; }
+.quote article p { margin: 3px 0; }
+.quote article h3 { margin: 3px 0 5px; font-size: 1.05em; }
+.quote button { margin: 0 0.5em 2px 0; font-size: 0.9em; }
+.quote ul { margin: 8px 0; padding-left: 1.2em; line-height: 1.25; }
+.quote li { margin-bottom: 3px; }
+.quote li > div { display: inline; margin: 0 0.4em; }
+.quote section[aria-label='Quote'] p { margin: 4px 0; font-weight: bold; }
+.quote pre { white-space: pre-wrap; margin: 8px 0; }

@@ -40,46 +40,57 @@ export function App() {
 
   return (
     <main>
-      <h1>Plumbr</h1>
-      {phase !== 'on-call' && <button onClick={() => void start()}>Replay call</button>}
-      {phase !== 'ready' && <p>{phase === 'ended' ? 'Call ended' : 'On the call…'}</p>}
-      {live && <p>Live mode: each turn is sent to Gemini.</p>}
-      {error && <p role="alert">{error}</p>}
+      <header>
+        <h1>Plumbr</h1>
+        {phase !== 'on-call' && <button onClick={() => void start()}>Replay call</button>}
+        {phase !== 'ready' && <p>{phase === 'ended' ? 'Call ended' : 'On the call…'}</p>}
+        {live && <p>Live mode: each turn is sent to Gemini.</p>}
+        {error && <p role="alert">{error}</p>}
+      </header>
 
-      {/* Nothing to approve until something has been heard. */}
-      {heard && <QuotePanel key={run} extraction={extraction} callComplete={phase === 'ended' && error === null} />}
+      <div className="columns">
+        <div className="column">
+          {/* Nothing to approve until something has been heard. */}
+          {heard && <QuotePanel key={run} extraction={extraction} callComplete={phase === 'ended' && error === null} />}
+        </div>
 
-      {phase !== 'ready' && (
-        <section className="heard">
-          <h2>What we heard</h2>
-          {extraction.items.length === 0 ? (
-            <p>Listening...</p>
-          ) : (
-            <table>
-              <thead>
-                <tr>
-                  {[...FIELDS, 'customer said'].map((name) => (
-                    <th key={name}>{name}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {extraction.items.map((item) => (
-                  <ItemRow key={item.id} item={item} />
-                ))}
-              </tbody>
-            </table>
+        <div className="column">
+          {/* Laid out bottom-up in CSS, so the box stays scrolled to the newest line. */}
+          <div className="transcript">
+            <ol data-testid="transcript">
+              {captions.map(({ turn, text }) => (
+                <li key={turn.number}>
+                  <b>{turn.speaker === 'counter' ? 'Counter' : 'Contractor'}:</b> {text}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {phase !== 'ready' && (
+            <section className="heard">
+              <h2>What we heard</h2>
+              {extraction.items.length === 0 ? (
+                <p>Listening...</p>
+              ) : (
+                <table>
+                  <thead>
+                    <tr>
+                      {[...FIELDS, 'customer said'].map((name) => (
+                        <th key={name}>{name}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {extraction.items.map((item) => (
+                      <ItemRow key={item.id} item={item} />
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </section>
           )}
-        </section>
-      )}
-
-      <ol data-testid="transcript">
-        {captions.map(({ turn, text }) => (
-          <li key={turn.number}>
-            <b>{turn.speaker === 'counter' ? 'Counter' : 'Contractor'}:</b> {text}
-          </li>
-        ))}
-      </ol>
+        </div>
+      </div>
     </main>
   )
 }
