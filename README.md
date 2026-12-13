@@ -65,7 +65,7 @@ Contractors order by calling the counter and want to troubleshoot the job with t
 
 ## What's rough or unfinished
 
-- The UI is deliberately unstyled. I spent the time on extraction and matching being right, and the design mock-up is the target.
+- The UI is deliberately minimal, with layout only. I spent the time on extraction and matching being right, and the design mock-up is the target.
 - A full live replay against Gemini hasn't run yet because the free-tier daily quota ran out. The demo replays recorded, hand-checked turns.
 
 ## What I'd do next
@@ -89,7 +89,7 @@ Contractors order by calling the counter and want to troubleshoot the job with t
 
 ### Where AI helped
 
-- Building extraction and matching in parallel, which fit a two-hour build.
+- Building extraction and matching in parallel, which saved time on the build.
 - Measuring models side by side, which is how I caught Flash-Lite guessing a quantity.
 - Coaching me through the item contract, where I made the final calls.
 
