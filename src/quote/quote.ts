@@ -18,7 +18,9 @@ export interface Card {
   choices: Choice[]
 }
 
+// "follow-up" closes the card without resolving it: the question goes in the confirmation text.
 export type Answer =
+  | { kind: 'follow-up' }
   | { kind: 'done' }
   | { kind: 'product'; sku: string }
   | { kind: 'material'; value: string }
@@ -44,6 +46,8 @@ export interface Quote {
   openCount: number
 }
 
+const MOVE: Choice = { label: 'Move to text', heard: false, answer: { kind: 'follow-up' } }
+
 const quotes = (sources: SourceRef[]) => sources.map((s) => s.quote)
 
 const signature = (item: Item) =>
@@ -60,9 +64,9 @@ function matchCard(item: Item): Card | null {
       id: `unknown:${signature(item)}`,
       words: quotes(item.sources),
       why: 'I could not match this to anything in the catalog.',
-      ask: `What did they need with "${describe(item)}"?`,
+      ask: `What did you need with "${describe(item)}"?`,
       itemIds: [item.id],
-      choices: [{ label: 'Checked by hand', heard: false, answer: { kind: 'done' } }],
+      choices: [{ label: 'Checked by hand', heard: false, answer: { kind: 'done' } }, MOVE],
     }
   }
   const found = candidates(item)
@@ -76,11 +80,14 @@ function matchCard(item: Item): Card | null {
       ? 'Those half-inch 90s, copper sweat or SharkBite?'
       : `Which ${item.part.raw ?? item.part.value} do you need?`,
     itemIds: [item.id],
-    choices: found.map((p): Choice => ({
-      label: `${p.description} (${p.sku})`,
-      heard: false,
-      answer: { kind: 'product', sku: p.sku },
-    })),
+    choices: [
+      ...found.map((p): Choice => ({
+        label: `${p.description} (${p.sku})`,
+        heard: false,
+        answer: { kind: 'product', sku: p.sku },
+      })),
+      MOVE,
+    ],
   }
 }
 
@@ -108,8 +115,9 @@ function materialCards(items: Item[]): Card[] {
           ? [
               { label: 'White (PVC)', heard: white, answer: { kind: 'material', value: 'PVC' } },
               { label: 'Black (ABS)', heard: false, answer: { kind: 'material', value: 'ABS' } },
+              MOVE,
             ]
-          : [{ label: 'Checked, parts are right', heard: false, answer: { kind: 'done' } }],
+          : [{ label: 'Checked, parts are right', heard: false, answer: { kind: 'done' } }, MOVE],
       }
     })
 }
@@ -133,7 +141,7 @@ function pexCards(items: Item[]): Card[] {
         why: `No ${match.size}" rings or push fittings are on this order. Our rings: ${rings.join(', ') || 'none'}.`,
         ask: `${coil}How are you connecting the ${match.size}?`,
         itemIds: [],
-        choices: [{ label: 'They have connectors', heard: false, answer: { kind: 'done' } }],
+        choices: [{ label: 'They have connectors', heard: false, answer: { kind: 'done' } }, MOVE],
       }
     })
 }
@@ -145,7 +153,7 @@ function noteCards(extraction: Extraction): Card[] {
     why: 'This needs order history, which is not in this demo.',
     ask: 'Check by hand: what was on that order?',
     itemIds: [],
-    choices: [{ label: 'Checked by hand', heard: false, answer: { kind: 'done' } }],
+    choices: [{ label: 'Checked by hand', heard: false, answer: { kind: 'done' } }, MOVE],
   }))
 }
 
@@ -216,20 +224,31 @@ export function buildQuote(extraction: Extraction, answers: Answers): Quote {
   )
   const all = [...raised, ...pexCards(items), ...noteCards(extraction)]
   const cards = all.filter((card) => !answers[card.id])
+  const moved = all.filter((card) => answers[card.id]?.kind === 'follow-up')
+  const unresolved = [...cards, ...moved]
 
   const lines = items.flatMap((item) => {
     const pick = raised
       .map((card) => (card.itemIds.includes(item.id) ? answers[card.id] : undefined))
       .find((a) => a?.kind === 'product')
-    const waiting = cards.some((card) => card.itemIds.includes(item.id))
+    const waiting = unresolved.some((card) => card.itemIds.includes(item.id))
     const line = lineFor(item, pick?.kind === 'product' ? pick.sku : null, waiting)
     return [line, ...primerFor(item, items, line)]
   })
 
-  const noQuantity = lines.filter((l) => l.sku !== null && l.quantity === null)
   const unsold = lines.filter((l) => l.sku === null && !l.flagged)
-  const unknown = lines.filter((l) => l.sku === null && l.flagged && !items.some((i) => i.id === l.key && candidates(i).length > 0))
+  const noQuantity = lines.filter((l) => l.quantity === null && !unsold.includes(l))
+  // A past-order note is always listed below, so its card adds no second line.
+  const asked = moved.filter((card) => !card.id.startsWith('note:'))
+  const unknown = lines.filter(
+    (l) =>
+      l.sku === null &&
+      l.flagged &&
+      !items.some((i) => i.id === l.key && candidates(i).length > 0) &&
+      !asked.some((card) => card.itemIds.includes(l.key)),
+  )
   const followUps = [
+    ...asked.map((card) => `${card.ask} (you said "${card.words.join('" / "')}")`),
     ...noQuantity.map((l) => `How many of ${l.name}? (you said "${l.words}")`),
     ...unsold.map((l) => `We don't stock this: "${l.words}".`),
     ...unknown.map((l) => `Still checking: "${l.words}".`),
@@ -240,7 +259,7 @@ export function buildQuote(extraction: Extraction, answers: Answers): Quote {
     cards,
     totalCents: lines.reduce((sum, l) => sum + (l.cents ?? 0), 0),
     followUps,
-    openCount: cards.length + noQuantity.length + unsold.length,
+    openCount: unresolved.length + noQuantity.length + unsold.length,
   }
 }
 

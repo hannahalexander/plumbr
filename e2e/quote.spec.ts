@@ -66,3 +66,22 @@ test('black drain means no PVC fittings go out', async ({ page }) => {
   await expect(line(page, '2-inch tees')).toContainText('Not stocked')
   await expect(line(page, 'ALL PURPOSE CEMENT ABS/PVC/CPVC 8OZ')).toContainText('qty?')
 })
+
+test('a card moved to the text is asked there and never confirmed', async ({ page }) => {
+  const elbows = card(page, 'copper sweat or SharkBite')
+  await elbows.getByRole('button', { name: 'Move to text' }).click()
+  await expect(elbows).toHaveCount(0)
+  await expect(line(page, '1/2 90s').getByLabel('Flagged')).toBeVisible()
+  await card(page, 'white or black').getByRole('button', { name: /^White/ }).click()
+  await card(page, 'connecting the 3/4').getByRole('button', { name: 'They have connectors' }).click()
+  await expect(approve(page)).toBeDisabled()
+  await card(page, 'Check by hand').getByRole('button', { name: 'Checked by hand' }).click()
+  await approve(page).click()
+
+  const sent = page.getByRole('region', { name: 'Confirmation text' })
+  await expect(sent).toContainText('Those half-inch 90s, copper sweat or SharkBite?')
+  await expect(sent).toContainText('How many of PVC DWV SANITARY TEE HXHXH 2?')
+  await expect(sent).toContainText('Total: $89.00')
+  await expect(sent).not.toContainText('SB-U248LF')
+  await expect(sent).not.toContainText('CU-90-050')
+})
