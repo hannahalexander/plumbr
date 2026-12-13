@@ -1,0 +1,26 @@
+{
+  "turn": 9,
+  "text": "Then half dozen 1/2 90s.",
+  "output": {
+    "items": [
+      {
+        "id": null,
+        "quote": "half dozen 1/2 90s",
+        "part": {
+          "raw": "90s",
+          "status": "heard"
+        },
+        "size": {
+          "raw": "1/2",
+          "status": "heard"
+        },
+        "material": null,
+        "quantity": {
+          "raw": "half dozen",
+          "status": "heard"
+        }
+      }
+    ],
+    "notes": []
+  }
+}

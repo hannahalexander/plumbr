@@ -1,0 +1,25 @@
+{
+  "source": "05_the_hard_one.txt",
+  "origins": {
+    "source": "Items and wording from the source list, spoken aloud.",
+    "design": "A line quoted from docs/design.md.",
+    "invented": "Connective speech added to make it a call. It answers no open question."
+  },
+  "turns": [
+    { "speaker": "counter", "origin": "invented", "text": "Supply house, what can I get you?" },
+    { "speaker": "contractor", "origin": "source", "text": "Hey, same as last time for the Henderson job, plus some 2-inch drain stuff, couple tees and some 90s. And glue for abs." },
+    { "speaker": "counter", "origin": "design", "text": "That drain white or black?" },
+    { "speaker": "contractor", "origin": "design", "text": "White." },
+    { "speaker": "counter", "origin": "design", "text": "Then the PVC fittings are right. Let's get you PVC cement and purple primer." },
+    { "speaker": "contractor", "origin": "source", "text": "I also need 3/4 pex, 50 feet." },
+    { "speaker": "counter", "origin": "design", "text": "That PEX only comes in a 100-foot coil, and our rings are half-inch only. How are you connecting the 3/4?" },
+    { "speaker": "contractor", "origin": "invented", "text": "Hmm, let me get back to you on that." },
+    { "speaker": "contractor", "origin": "source", "text": "Then half dozen 1/2 90s." },
+    { "speaker": "counter", "origin": "design", "text": "Those half-inch 90s, copper sweat or SharkBite?" },
+    { "speaker": "contractor", "origin": "invented", "text": "I'll have to check what's in the wall." },
+    { "speaker": "contractor", "origin": "source", "text": "And a 1 1/4 ball valve." },
+    { "speaker": "contractor", "origin": "invented", "text": "Actually, make those 1/2 90s eight." },
+    { "speaker": "counter", "origin": "invented", "text": "Okay, I'll text you what I've got." },
+    { "speaker": "contractor", "origin": "invented", "text": "Sounds good, thanks." }
+  ]
+}

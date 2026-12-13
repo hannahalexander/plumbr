@@ -1,0 +1,26 @@
+{
+  "turn": 12,
+  "text": "And a 1 1/4 ball valve.",
+  "output": {
+    "items": [
+      {
+        "id": null,
+        "quote": "a 1 1/4 ball valve",
+        "part": {
+          "raw": "ball valve",
+          "status": "heard"
+        },
+        "size": {
+          "raw": "1 1/4",
+          "status": "heard"
+        },
+        "material": null,
+        "quantity": {
+          "raw": "a",
+          "status": "heard"
+        }
+      }
+    ],
+    "notes": []
+  }
+}
