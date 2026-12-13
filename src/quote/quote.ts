@@ -24,6 +24,7 @@ export type Answer =
   | { kind: 'done' }
   | { kind: 'product'; sku: string }
   | { kind: 'material'; value: string }
+  | { kind: 'add'; sku: string } // a fitting the counter person adds; its quantity is still asked
 
 export type Answers = Readonly<Record<string, Answer>>
 
@@ -140,8 +141,18 @@ function pexCards(items: Item[]): Card[] {
         words: quotes(item.sources),
         why: `No ${match.size}" rings or push fittings are on this order. Our rings: ${rings.join(', ') || 'none'}.`,
         ask: `${coil}How are you connecting the ${match.size}?`,
-        itemIds: [],
-        choices: [{ label: 'They have connectors', heard: false, answer: { kind: 'done' } }, MOVE],
+        itemIds: [item.id],
+        choices: [
+          ...catalog
+            .filter((p) => p.category === 'Push Fittings' && p.size === match.size)
+            .map((p): Choice => ({
+              label: `Add the ${p.size}" SharkBite fitting: ${p.description} (${p.sku})`,
+              heard: false,
+              answer: { kind: 'add', sku: p.sku },
+            })),
+          { label: 'They have connectors', heard: false, answer: { kind: 'done' } },
+          MOVE,
+        ],
       }
     })
 }
@@ -217,12 +228,29 @@ function primerFor(item: Item, items: Item[], line: Line): Line[] {
   }]
 }
 
+// The customer gave no count for an added fitting, so it shows as qty?.
+function addedFitting(line: Line, answer: Answer | undefined): Line[] {
+  if (answer?.kind !== 'add') return []
+  const fitting = product(answer.sku)
+  return [{
+    key: `${line.key}-fitting`,
+    words: line.words,
+    name: fitting.description,
+    sku: fitting.sku,
+    quantity: null,
+    cents: null,
+    flagged: false,
+    reason: 'Added on the PEX card.',
+  }]
+}
+
 export function buildQuote(extraction: Extraction, answers: Answers): Quote {
   const raised = [...extraction.items.flatMap((i) => matchCard(i) ?? []), ...materialCards(extraction.items)]
   const items = extraction.items.map((item) =>
     raised.reduce((current, card) => (answers[card.id] ? applyAnswer(current, card, answers[card.id]) : current), item),
   )
-  const all = [...raised, ...pexCards(items), ...noteCards(extraction)]
+  const pex = pexCards(items)
+  const all = [...raised, ...pex, ...noteCards(extraction)]
   const cards = all.filter((card) => !answers[card.id])
   const moved = all.filter((card) => answers[card.id]?.kind === 'follow-up')
   const unresolved = [...cards, ...moved]
@@ -233,7 +261,8 @@ export function buildQuote(extraction: Extraction, answers: Answers): Quote {
       .find((a) => a?.kind === 'product')
     const waiting = unresolved.some((card) => card.itemIds.includes(item.id))
     const line = lineFor(item, pick?.kind === 'product' ? pick.sku : null, waiting)
-    return [line, ...primerFor(item, items, line)]
+    const fittings = pex.filter((card) => card.itemIds.includes(item.id)).flatMap((card) => addedFitting(line, answers[card.id]))
+    return [line, ...primerFor(item, items, line), ...fittings]
   })
 
   const unsold = lines.filter((l) => l.sku === null && !l.flagged)

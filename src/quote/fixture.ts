@@ -55,6 +55,16 @@ export const fixture: Extraction = {
       quantityUnit: null,
       sources: [{ turn: 12, quote: 'a 1 1/4 ball valve' }],
     },
+    // Not from call 05: invented so the page shows the unknown-item card.
+    {
+      id: 'item-7',
+      part: { raw: 'flapper', value: null, status: 'unclear' },
+      size: { raw: null, value: null, status: 'unclear' },
+      material: { raw: null, value: null, status: 'unclear' },
+      quantity: { raw: 'a', value: 1, status: 'heard' },
+      quantityUnit: null,
+      sources: [{ turn: 16, quote: 'a flapper' }],
+    },
   ],
   notes: [
     {
