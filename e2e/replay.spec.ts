@@ -333,7 +333,7 @@ test('the whole call fits a 1440x900 screen without page scrolling', async ({ pa
   await expect(page.getByTestId('transcript').getByRole('listitem').last()).toBeInViewport({ ratio: 1 })
 
   // In a shorter window the transcript box has to scroll, and it stays on the newest line.
-  await page.setViewportSize({ width: 1440, height: 600 })
+  await page.setViewportSize({ width: 1440, height: 450 })
   await expect(page.getByTestId('transcript').getByRole('listitem').last()).toBeInViewport({ ratio: 1 })
   await expect(page.getByTestId('transcript').getByRole('listitem').first()).not.toBeInViewport()
   await page.setViewportSize({ width: 1440, height: 900 })
