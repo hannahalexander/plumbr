@@ -17,7 +17,8 @@ function QuoteLine({ line }: { line: Line }) {
   )
 }
 
-export function QuotePanel({ extraction }: { extraction: Extraction }) {
+// callComplete: the whole call has been heard. Before that, later words can still change the quote.
+export function QuotePanel({ extraction, callComplete }: { extraction: Extraction; callComplete: boolean }) {
   const [answers, setAnswers] = useState<Answers>({})
   const [sent, setSent] = useState<string | null>(null)
   const quote = buildQuote(extraction, answers)
@@ -53,7 +54,7 @@ export function QuotePanel({ extraction }: { extraction: Extraction }) {
         <p>Total: {money(quote.totalCents)}</p>
       </section>
       {sent === null ? (
-        <button disabled={quote.cards.length > 0} onClick={() => setSent(text)}>
+        <button disabled={!callComplete || quote.cards.length > 0} onClick={() => setSent(text)}>
           Approve + send{quote.openCount > 0 && ` (${quote.openCount} open)`}
         </button>
       ) : (

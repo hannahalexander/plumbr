@@ -1,3 +1,5 @@
+import './app.css'
+import { QuotePanel } from './quote/QuotePanel'
 import type { Field, Item } from './types'
 import { useReplay } from './useReplay'
 
@@ -9,8 +11,7 @@ function Value({ name, field, unit }: { name: string; field: Field<string | numb
       <span data-testid={name} data-status={field.status}>
         {field.value ?? 'unclear'}
       </span>
-      {unit && <span data-testid="unit"> {unit}</span>}
-      {field.raw !== null && <small> “{field.raw}”</small>}
+      {unit && field.value !== null && <span data-testid="unit"> {unit}</span>}
     </td>
   )
 }
@@ -23,7 +24,9 @@ function ItemRow({ item }: { item: Item }) {
       ))}
       <td>
         {item.sources.map((source) => (
-          <div key={source.turn} data-testid="source">“{source.quote}”</div>
+          <div key={source.turn} data-testid="source">
+            “{source.quote}”
+          </div>
         ))}
       </td>
     </tr>
@@ -32,39 +35,43 @@ function ItemRow({ item }: { item: Item }) {
 
 export function App() {
   const live = new URLSearchParams(window.location.search).has('live')
-  const { captions, extraction, phase, error, start } = useReplay(live)
+  const { run, captions, extraction, phase, error, start } = useReplay(live)
+  const heard = extraction.items.length > 0 || extraction.notes.length > 0
 
   return (
     <main>
       <h1>Plumbr</h1>
-      {phase === 'ready' ? (
-        <button onClick={() => void start()}>Replay call</button>
-      ) : (
-        <p>{phase === 'ended' ? 'Call ended' : 'On the call…'}</p>
-      )}
+      {phase !== 'on-call' && <button onClick={() => void start()}>Replay call</button>}
+      {phase !== 'ready' && <p>{phase === 'ended' ? 'Call ended' : 'On the call…'}</p>}
       {live && <p>Live mode: each turn is sent to Gemini.</p>}
       {error && <p role="alert">{error}</p>}
 
-      <table>
-        <thead>
-          <tr>
-            {[...FIELDS, 'customer said'].map((name) => (
-              <th key={name}>{name}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {extraction.items.map((item) => (
-            <ItemRow key={item.id} item={item} />
-          ))}
-        </tbody>
-      </table>
+      {/* Nothing to approve until something has been heard. */}
+      {heard && <QuotePanel key={run} extraction={extraction} callComplete={phase === 'ended' && error === null} />}
 
-      {extraction.notes.map((note) => (
-        <p key={`${note.source.turn}-${note.source.quote}`} data-testid="note">
-          Past order mentioned, check by hand: “{note.source.quote}”
-        </p>
-      ))}
+      {phase !== 'ready' && (
+        <section className="heard">
+          <h2>What we heard</h2>
+          {extraction.items.length === 0 ? (
+            <p>Listening...</p>
+          ) : (
+            <table>
+              <thead>
+                <tr>
+                  {[...FIELDS, 'customer said'].map((name) => (
+                    <th key={name}>{name}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {extraction.items.map((item) => (
+                  <ItemRow key={item.id} item={item} />
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+      )}
 
       <ol data-testid="transcript">
         {captions.map(({ turn, text }) => (

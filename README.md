@@ -40,7 +40,7 @@ npm install
 npm run dev
 ```
 
-Then open the URL that Vite prints (by default http://localhost:5173). Click **Replay call** to replay call 05. The captions stream in and the extracted items appear after each contractor turn. So far this is extraction only: there is no catalog matching, quote, or approval yet.
+Then open the URL that Vite prints (by default http://localhost:5173). Click **Replay call** to replay call 05. The captions stream in and the extracted items appear after each contractor turn. Answer the Ask-now cards, approve the quote, and the confirmation text appears. Click **Replay call** again to start over.
 
 Replay uses the recordings in `data/fixtures/`, so it needs no API key. To call Gemini instead, put `GEMINI_API_KEY=...` in `.env` and open the URL with `?live` added. To record the turns again (for example after a prompt change), delete the recordings, run `npm run record`, and check every turn with the review table before committing.
 
