@@ -58,6 +58,7 @@ npm run test:e2e
 ## Assumptions
 
 | Assumption | Why | What changes if I'm wrong |
+| --- | --- | --- |
 Contractors order by calling the counter and want to troubleshoot the job with the counter person on the call |	It's how contractors already order, so Plumbr fits the habit instead of asking them to change it | If most orders come by text or email, the input becomes a message instead of a call. Extraction and matching stay the same, but the live Ask-now cards matter less and the confirmation text matters more.
 
 ## Questions I would have asked
@@ -97,6 +98,6 @@ Contractors order by calling the counter and want to troubleshoot the job with t
 
 ### Where I didn't trust it
 
-- **Extracted values.** Every value must appear in the customer's own words for that turn, or code rejects it. A review table sets each recorded value next to those words so it can be checked by hand.
+- **Extracted values.** Every value must appear in the customer's own words for the turn it came from, or code rejects it. A review table sets each recorded value next to those words so it can be checked by hand.
 - **Guessing.** When the customer was vague ("couple", "some"), the value stays empty and becomes a question for the counter person, never a model guess.
 - **Self-review.** The model that wrote the code never reviews it.
