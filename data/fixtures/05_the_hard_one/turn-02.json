@@ -1,0 +1,67 @@
+{
+  "turn": 2,
+  "text": "Hey, same as last time for the Henderson job, plus some 2-inch drain stuff, couple tees and some 90s. And glue for abs.",
+  "output": {
+    "items": [
+      {
+        "id": null,
+        "quote": "2-inch drain stuff, couple tees",
+        "part": {
+          "raw": "tees",
+          "status": "heard"
+        },
+        "size": {
+          "raw": "2-inch",
+          "status": "heard"
+        },
+        "material": {
+          "raw": "drain",
+          "status": "heard"
+        },
+        "quantity": {
+          "raw": "couple",
+          "status": "heard"
+        }
+      },
+      {
+        "id": null,
+        "quote": "2-inch drain stuff, couple tees and some 90s",
+        "part": {
+          "raw": "90s",
+          "status": "heard"
+        },
+        "size": {
+          "raw": "2-inch",
+          "status": "heard"
+        },
+        "material": {
+          "raw": "drain",
+          "status": "heard"
+        },
+        "quantity": {
+          "raw": "some",
+          "status": "unclear"
+        }
+      },
+      {
+        "id": null,
+        "quote": "glue for abs",
+        "part": {
+          "raw": "glue",
+          "status": "heard"
+        },
+        "size": null,
+        "material": {
+          "raw": "abs",
+          "status": "heard"
+        },
+        "quantity": null
+      }
+    ],
+    "notes": [
+      {
+        "quote": "same as last time for the Henderson job"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "turn": 4,
+  "text": "White.",
+  "output": {
+    "items": [
+      {
+        "id": "item-1",
+        "quote": "White",
+        "part": null,
+        "size": null,
+        "material": {
+          "raw": "White",
+          "status": "heard"
+        },
+        "quantity": null
+      },
+      {
+        "id": "item-2",
+        "quote": "White",
+        "part": null,
+        "size": null,
+        "material": {
+          "raw": "White",
+          "status": "heard"
+        },
+        "quantity": null
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "turn": 13,
+  "text": "Actually, make those 1/2 90s eight.",
+  "output": {
+    "items": [
+      {
+        "id": "item-5",
+        "quote": "eight",
+        "part": null,
+        "size": null,
+        "material": null,
+        "quantity": {
+          "raw": "eight",
+          "status": "heard"
+        }
+      }
+    ],
+    "notes": []
+  }
+}

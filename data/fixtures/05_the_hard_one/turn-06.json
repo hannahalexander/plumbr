@@ -1,0 +1,29 @@
+{
+  "turn": 6,
+  "text": "I also need 3/4 pex, 50 feet.",
+  "output": {
+    "items": [
+      {
+        "id": null,
+        "quote": "3/4 pex, 50 feet",
+        "part": {
+          "raw": "pex",
+          "status": "heard"
+        },
+        "size": {
+          "raw": "3/4",
+          "status": "heard"
+        },
+        "material": {
+          "raw": "pex",
+          "status": "heard"
+        },
+        "quantity": {
+          "raw": "50 feet",
+          "status": "heard"
+        }
+      }
+    ],
+    "notes": []
+  }
+}
