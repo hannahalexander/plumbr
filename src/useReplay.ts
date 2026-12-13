@@ -22,11 +22,17 @@ export function useReplay(live: boolean) {
   const [extraction, setExtraction] = useState<Extraction>({ items: [], notes: [] })
   const [phase, setPhase] = useState<'ready' | 'on-call' | 'ended'>('ready')
   const [error, setError] = useState<string | null>(null)
-  const started = useRef(false)
+  const [run, setRun] = useState(0)
+  const onCall = useRef(false)
 
   async function start() {
-    if (started.current) return
-    started.current = true
+    if (onCall.current) return
+    onCall.current = true
+    // Each run starts clean. The new run number also clears the taps and the confirmation held by the quote.
+    setRun((n) => n + 1)
+    setCaptions([])
+    setExtraction({ items: [], notes: [] })
+    setError(null)
     setPhase('on-call')
     let current: Extraction = { items: [], notes: [] }
     let queue = Promise.resolve()
@@ -57,8 +63,9 @@ export function useReplay(live: boolean) {
       await sleep(PAUSE_MS)
     }
     await queue
+    onCall.current = false
     setPhase('ended')
   }
 
-  return { captions, extraction, phase, error, start }
+  return { run, captions, extraction, phase, error, start }
 }

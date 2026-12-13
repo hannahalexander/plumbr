@@ -1,0 +1,4 @@
+.heard { font-size: 0.85em; }
+.heard table { border-collapse: collapse; }
+.heard th, .heard td { text-align: left; vertical-align: top; padding: 0.25em 0.75em; }
+.heard tr { border-bottom: 1px solid #ddd; }

@@ -9,6 +9,6 @@ if (!root) throw new Error('Missing #root element in quote.html')
 
 createRoot(root).render(
   <StrictMode>
-    <QuotePanel extraction={fixture} />
+    <QuotePanel extraction={fixture} callComplete />
   </StrictMode>,
 )

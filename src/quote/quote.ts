@@ -108,7 +108,8 @@ function materialCards(items: Item[]): Card[] {
       const white = affected.some((i) => i.material.value === 'PVC')
       return {
         id: `material:${material}:${affected.map(signature).join('/')}`,
-        words: affected.flatMap((i) => quotes(i.sources)),
+        // Items changed by one answer share its words, so each quote is shown once.
+        words: [...new Set(affected.flatMap((i) => quotes(i.sources)))],
         why: `You mentioned ${material}, but none of the matched parts are ${material}.`,
         ask: drain ? 'That drain white or black?' : `Is this job ${material}?`,
         itemIds: affected.map((i) => i.id),
@@ -123,18 +124,21 @@ function materialCards(items: Item[]): Card[] {
     })
 }
 
+// Part type comes from the category too: a toilet wax ring is not a PEX ring.
+const isPexRing = (p: Product) => p.category === 'PEX' && /\bRING\b/.test(p.description)
+
 // Rule 2: PEX tubing with no rings or push fittings in the same size.
 function pexCards(items: Item[]): Card[] {
   const matched = items.flatMap((item) => {
     const found = candidates(item)
     return found.length === 1 ? [{ item, match: found[0] }] : []
   })
-  const connects = (p: Product) => p.category === 'Push Fittings' || /\bRING\b/.test(p.description)
+  const connects = (p: Product) => p.category === 'Push Fittings' || isPexRing(p)
   return matched
     .filter(({ match }) => /\bPEX-A TUBING\b/.test(match.description))
     .filter(({ match }) => !matched.some((other) => connects(other.match) && other.match.size === match.size))
     .map(({ item, match }) => {
-      const rings = catalog.filter((p) => /\bRING\b/.test(p.description)).map((p) => `${p.size}"`)
+      const rings = catalog.filter(isPexRing).map((p) => `${p.size}"`)
       const coil = match.feet === null ? '' : `That PEX comes in a ${match.feet}-foot coil. `
       return {
         id: `pex:${signature(item)}`,
