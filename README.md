@@ -87,6 +87,7 @@ Contractors order by calling the counter and want to troubleshoot the job with t
 - Two agents built extraction and matching in parallel, each in its own git worktree, working to the item contract (see Decisions that needed a human).
 - Every push goes through no-mistakes, a local gate where Codex reviews the code, runs the tests and lint, and opens the PR.
 - A review table sets each recorded extraction value next to the customer's exact words, so the recordings can be checked before they're committed.
+- I spent about 4 hours, more than the suggested two, mostly on the item contract and checking that extraction never guesses. I chose correctness over finishing inside the time box.
 
 ## Where AI helped, and where I didn't trust it
 
