@@ -59,7 +59,7 @@ Contractors order by calling the counter and want to troubleshoot the job with t
 | The counter person is the only user. The contractor never sees the app | The counter person is the one splitting attention during the call | If contractors used it too, I'd need a contractor-facing view and a different tone for the questions |
 | Calls arrive as text transcripts. Speech-to-text is out of scope | It let me focus on extraction and matching | Real transcription adds mishearings, a new source of ambiguity the cards would have to handle |
 | A wrong part costs more than a question, so anything unclear becomes a question, never a guess | A mis-ordered fitting means a second trip for the contractor | If speed mattered more than accuracy, matching could auto-pick the top match and only flag ties |
-| products.csv is the full catalog, and anything not in it gets asked about, not substituted | Substituting silently would hide a real decision from the counter person | If special orders are common, unknown items need a special-order path, not just a card |
+| products.csv is the full catalog. An unrecognized part gets its own card, and a known part we don't stock is marked "Not stocked" and listed in the confirmation text. Nothing is substituted | Substituting silently would hide a real decision from the counter person | If special orders are common, unstocked and unknown items need a special-order path, not just a note |
 | "Done" means an approved quote plus a confirmation text, not a placed order | That's the part that takes the counter person's attention on the call | If done means a placed order, the next step is wiring approval into the ordering system |
 
 ## Questions I would have asked
