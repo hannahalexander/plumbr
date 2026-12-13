@@ -18,9 +18,7 @@ export interface Card {
   choices: Choice[]
 }
 
-// "later" closes the card and sends the question in the confirmation text.
 export type Answer =
-  | { kind: 'later' }
   | { kind: 'done' }
   | { kind: 'product'; sku: string }
   | { kind: 'material'; value: string }
@@ -46,8 +44,6 @@ export interface Quote {
   openCount: number
 }
 
-const LATER: Choice = { label: 'Ask by text', heard: false, answer: { kind: 'later' } }
-
 const quotes = (sources: SourceRef[]) => sources.map((s) => s.quote)
 
 const signature = (item: Item) =>
@@ -66,7 +62,7 @@ function matchCard(item: Item): Card | null {
       why: 'I could not match this to anything in the catalog.',
       ask: `What did they need with "${describe(item)}"?`,
       itemIds: [item.id],
-      choices: [{ label: 'Checked by hand', heard: false, answer: { kind: 'done' } }, LATER],
+      choices: [{ label: 'Checked by hand', heard: false, answer: { kind: 'done' } }],
     }
   }
   const found = candidates(item)
@@ -80,14 +76,11 @@ function matchCard(item: Item): Card | null {
       ? 'Those half-inch 90s, copper sweat or SharkBite?'
       : `Which ${item.part.raw ?? item.part.value} do you need?`,
     itemIds: [item.id],
-    choices: [
-      ...found.map((p): Choice => ({
-        label: `${p.description} (${p.sku})`,
-        heard: false,
-        answer: { kind: 'product', sku: p.sku },
-      })),
-      LATER,
-    ],
+    choices: found.map((p): Choice => ({
+      label: `${p.description} (${p.sku})`,
+      heard: false,
+      answer: { kind: 'product', sku: p.sku },
+    })),
   }
 }
 
@@ -115,9 +108,8 @@ function materialCards(items: Item[]): Card[] {
           ? [
               { label: 'White (PVC)', heard: white, answer: { kind: 'material', value: 'PVC' } },
               { label: 'Black (ABS)', heard: false, answer: { kind: 'material', value: 'ABS' } },
-              LATER,
             ]
-          : [{ label: 'Checked, parts are right', heard: false, answer: { kind: 'done' } }, LATER],
+          : [{ label: 'Checked, parts are right', heard: false, answer: { kind: 'done' } }],
       }
     })
 }
@@ -141,7 +133,7 @@ function pexCards(items: Item[]): Card[] {
         why: `No ${match.size}" rings or push fittings are on this order. Our rings: ${rings.join(', ') || 'none'}.`,
         ask: `${coil}How are you connecting the ${match.size}?`,
         itemIds: [],
-        choices: [{ label: 'They have connectors', heard: false, answer: { kind: 'done' } }, LATER],
+        choices: [{ label: 'They have connectors', heard: false, answer: { kind: 'done' } }],
       }
     })
 }
@@ -224,13 +216,12 @@ export function buildQuote(extraction: Extraction, answers: Answers): Quote {
   )
   const all = [...raised, ...pexCards(items), ...noteCards(extraction)]
   const cards = all.filter((card) => !answers[card.id])
-  const later = all.filter((card) => answers[card.id]?.kind === 'later')
 
   const lines = items.flatMap((item) => {
     const pick = raised
       .map((card) => (card.itemIds.includes(item.id) ? answers[card.id] : undefined))
       .find((a) => a?.kind === 'product')
-    const waiting = [...cards, ...later].some((card) => card.itemIds.includes(item.id))
+    const waiting = cards.some((card) => card.itemIds.includes(item.id))
     const line = lineFor(item, pick?.kind === 'product' ? pick.sku : null, waiting)
     return [line, ...primerFor(item, items, line)]
   })
@@ -239,7 +230,6 @@ export function buildQuote(extraction: Extraction, answers: Answers): Quote {
   const unsold = lines.filter((l) => l.sku === null && !l.flagged)
   const unknown = lines.filter((l) => l.sku === null && l.flagged && !items.some((i) => i.id === l.key && candidates(i).length > 0))
   const followUps = [
-    ...later.map((card) => `${card.ask} (you said "${card.words.join('" / "')}")`),
     ...noQuantity.map((l) => `How many of ${l.name}? (you said "${l.words}")`),
     ...unsold.map((l) => `We don't stock this: "${l.words}".`),
     ...unknown.map((l) => `Still checking: "${l.words}".`),
@@ -250,7 +240,7 @@ export function buildQuote(extraction: Extraction, answers: Answers): Quote {
     cards,
     totalCents: lines.reduce((sum, l) => sum + (l.cents ?? 0), 0),
     followUps,
-    openCount: cards.length + later.length + noQuantity.length + unsold.length,
+    openCount: cards.length + noQuantity.length + unsold.length,
   }
 }
 

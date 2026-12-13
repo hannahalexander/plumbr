@@ -36,7 +36,7 @@ test('resolving the elbows card, approving, and seeing the confirmation', async 
   await expect(line(page, 'PUSH 90 ELBOW 1/2')).toContainText('$91.20')
 
   await card(page, 'white or black').getByRole('button', { name: /^White/ }).click()
-  await card(page, 'connecting the 3/4').getByRole('button', { name: 'Ask by text' }).click()
+  await card(page, 'connecting the 3/4').getByRole('button', { name: 'They have connectors' }).click()
   await expect(approve(page)).toBeDisabled()
   await card(page, 'Check by hand').getByRole('button', { name: 'Checked by hand' }).click()
   await approve(page).click()
@@ -45,23 +45,19 @@ test('resolving the elbows card, approving, and seeing the confirmation', async 
   await expect(sent).toContainText('8 x PUSH 90 ELBOW 1/2 (SB-U248LF) $91.20')
   await expect(sent).toContainText('1 x PEX-A TUBING 3/4 X 100FT WHITE (PEXA-075-W100) $89.00')
   await expect(sent).toContainText('Total: $180.20')
-  await expect(sent).toContainText('How are you connecting the 3/4?')
   await expect(sent).toContainText('How many of PVC DWV SANITARY TEE HXHXH 2?')
   await expect(sent).toContainText(`We don't stock this: "a 1 1/4 ball valve".`)
   await expect(sent).toContainText('Not on this quote: "same as last time for the Henderson job"')
 })
 
-test('a question sent by text keeps its line out of the total', async ({ page }) => {
-  await card(page, 'copper sweat or SharkBite').getByRole('button', { name: 'Ask by text' }).click()
+test('one open card keeps Approve disabled and its line out of the total', async ({ page }) => {
   await card(page, 'white or black').getByRole('button', { name: /^White/ }).click()
   await card(page, 'connecting the 3/4').getByRole('button', { name: 'They have connectors' }).click()
   await card(page, 'Check by hand').getByRole('button', { name: 'Checked by hand' }).click()
-  await approve(page).click()
 
-  const sent = page.getByRole('region', { name: 'Confirmation text' })
-  await expect(sent).toContainText('Total: $89.00')
-  await expect(sent).toContainText('Those half-inch 90s, copper sweat or SharkBite?')
-  await expect(sent).not.toContainText('SB-U248LF')
+  await expect(approve(page)).toBeDisabled()
+  await expect(page.getByRole('region', { name: 'Quote' })).toContainText('Total: $89.00')
+  await expect(line(page, '1/2 90s').getByLabel('Flagged')).toBeVisible()
 })
 
 test('black drain means no PVC fittings go out', async ({ page }) => {
